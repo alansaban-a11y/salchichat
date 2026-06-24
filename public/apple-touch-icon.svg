@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <rect width="180" height="180" rx="40" fill="#FBF7F2"/>
+  <ellipse cx="126" cy="99" rx="40" ry="27" fill="#8B4513"/>
+  <ellipse cx="63" cy="90" rx="31" ry="31" fill="#D4A017"/>
+  <circle cx="50" cy="81" r="7" fill="#2C1810"/>
+  <circle cx="72" cy="81" r="7" fill="#2C1810"/>
+  <ellipse cx="61" cy="95" rx="9" ry="5" fill="#C41E3A"/>
+  <path d="M36 90 C18 90 9 108 18 117" stroke="#8B4513" stroke-width="9" stroke-linecap="round"/>
+  <path d="M162 99 L171 90 M162 99 L171 108" stroke="#4A7C3F" stroke-width="7" stroke-linecap="round"/>
+  <text x="90" y="155" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="800" fill="#8B4513">SalchiChat</text>
+</svg>

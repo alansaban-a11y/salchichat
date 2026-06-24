@@ -1,0 +1,26 @@
+{
+  "name": "SalchiChat — Dachshund Owners Community",
+  "short_name": "SalchiChat",
+  "description": "The #1 community for dachshund owners. Discover, chat, share shorts, and join the pack.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF7F2",
+  "theme_color": "#8B4513",
+  "lang": "es",
+  "categories": ["social", "lifestyle"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

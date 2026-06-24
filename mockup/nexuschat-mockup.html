@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusChat — UI Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 30% 20%, #1a0f2e 0%, #0a0612 50%, #050308 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 40px;
+    }
+
+    .scene {
+      width: 1600px;
+      transform-origin: center;
+    }
+
+    .browser {
+      background: #1c1c1e;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 40px 100px rgba(0,0,0,0.7),
+        0 0 80px rgba(0,212,165,0.08);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, #2d2d30 0%, #252528 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .traffic { display: flex; gap: 8px; }
+    .traffic span { width: 12px; height: 12px; border-radius: 50%; }
+    .traffic .r { background: #ff5f57; }
+    .traffic .y { background: #febc2e; }
+    .traffic .g { background: #28c840; }
+
+    .url-bar {
+      flex: 1;
+      background: rgba(0,0,0,0.35);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      color: #a0a0a5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .url-bar .lock { color: #00D4A5; font-size: 11px; }
+
+    .app {
+      display: flex;
+      height: 820px;
+      background: #0f0a1a;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 30%;
+      min-width: 380px;
+      background: linear-gradient(180deg, #140e24 0%, #0f0a1a 100%);
+      border-right: 1px solid rgba(0,212,165,0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-top {
+      padding: 20px 18px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo .nexus { color: #fff; }
+    .logo .chat { color: #00D4A5; }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #00D4A5;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00D4A5;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(0,212,165,0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      backdrop-filter: blur(12px);
+    }
+    .search-box input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #8b8b9a;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .tabs {
+      display: flex;
+      padding: 0 12px;
+      gap: 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b6b7b;
+      border-bottom: 2px solid transparent;
+      cursor: default;
+    }
+    .tab.active {
+      color: #00D4A5;
+      border-bottom-color: #00D4A5;
+    }
+
+    .discover-content {
+      flex: 1;
+      overflow: hidden;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #b0b0bc;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: rgba(0,212,165,0.15);
+      border-color: rgba(0,212,165,0.4);
+      color: #00D4A5;
+    }
+
+    .world-search {
+      background: rgba(0,212,165,0.08);
+      border: 1px solid rgba(0,212,165,0.25);
+      border-radius: 14px;
+      padding: 12px;
+      backdrop-filter: blur(16px);
+    }
+    .world-search p {
+      font-size: 13px;
+      color: #e8e8f0;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .world-search-btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #00D4A5 0%, #00b894 100%);
+      border: none;
+      border-radius: 10px;
+      color: #0a0612;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: default;
+      box-shadow: 0 4px 20px rgba(0,212,165,0.35);
+    }
+
+    .people-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .person-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 14px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+
+    .person-header {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .avatar-wrap { position: relative; flex-shrink: 0; }
+    .avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: linear-gradient(135deg, #2a1f4a, #1a1030);
+      border: 2px solid rgba(0,212,165,0.3);
+    }
+    .online {
+      position: absolute;
+      bottom: 2px; right: 2px;
+      width: 11px; height: 11px;
+      background: #00D4A5;
+      border-radius: 50%;
+      border: 2px solid #140e24;
+      box-shadow: 0 0 8px #00D4A5;
+    }
+
+    .person-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .person-info .loc {
+      font-size: 11px;
+      color: #8b8b9a;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(0,212,165,0.1);
+      color: #00D4A5;
+      border: 1px solid rgba(0,212,165,0.2);
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+    .stars { color: #f5c542; letter-spacing: 1px; }
+    .rating-num { color: #fff; font-weight: 700; }
+    .reviews { color: #6b6b7b; }
+    .verified {
+      background: rgba(0,212,165,0.2);
+      color: #00D4A5;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .btn-primary {
+      flex: 1;
+      padding: 8px;
+      background: #00D4A5;
+      color: #0a0612;
+      border: none;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      flex: 1;
+      padding: 8px;
+      background: transparent;
+      color: #00D4A5;
+      border: 1px solid rgba(0,212,165,0.4);
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .connected {
+      font-size: 10px;
+      color: #5a5a6a;
+    }
+
+    /* Main area */
+    .main {
+      flex: 1;
+      background: linear-gradient(135deg, #0f0a1a 0%, #1a0f2e 40%, #0d0820 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(0,212,165,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .globe-container {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      margin-bottom: 32px;
+    }
+
+    .globe {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(0,212,165,0.25) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(107,33,168,0.4) 0%, transparent 40%),
+        linear-gradient(135deg, #1a1035 0%, #0d1a2e 50%, #0a1628 100%);
+      border: 2px solid rgba(0,212,165,0.2);
+      box-shadow:
+        0 0 60px rgba(0,212,165,0.15),
+        inset 0 0 80px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .globe-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(0,212,165,0.08) 18px, rgba(0,212,165,0.08) 19px),
+        repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(0,212,165,0.08) 18px, rgba(0,212,165,0.08) 19px);
+      border-radius: 50%;
+    }
+
+    .globe-dots {
+      position: absolute;
+      inset: 0;
+    }
+    .dot {
+      position: absolute;
+      width: 8px; height: 8px;
+      background: #00D4A5;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #00D4A5;
+    }
+    .dot:nth-child(1) { top: 28%; left: 22%; }
+    .dot:nth-child(2) { top: 45%; left: 55%; }
+    .dot:nth-child(3) { top: 62%; left: 35%; }
+    .dot:nth-child(4) { top: 35%; left: 72%; }
+    .dot:nth-child(5) { top: 55%; left: 18%; }
+    .dot:nth-child(6) { top: 70%; left: 65%; }
+
+    .globe-ring {
+      position: absolute;
+      inset: -20px;
+      border: 1px solid rgba(0,212,165,0.15);
+      border-radius: 50%;
+      animation: none;
+    }
+
+    .hero-text {
+      text-align: center;
+      max-width: 520px;
+      z-index: 1;
+    }
+    .hero-text h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+    .hero-text h1 em {
+      font-style: normal;
+      color: #00D4A5;
+    }
+    .hero-text .steps {
+      font-size: 14px;
+      color: #8b8b9a;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+    .hero-text .steps span { color: #00D4A5; font-weight: 600; }
+
+    .carousel {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px 20px;
+      backdrop-filter: blur(20px);
+      z-index: 1;
+    }
+    .carousel-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #00D4A5;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .carousel-cards {
+      display: flex;
+      gap: 12px;
+    }
+    .mini-card {
+      flex: 1;
+      background: rgba(0,212,165,0.06);
+      border: 1px solid rgba(0,212,165,0.15);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .mini-card .av { font-size: 28px; margin-bottom: 6px; }
+    .mini-card .nm { font-size: 12px; font-weight: 700; color: #fff; }
+    .mini-card .ct { font-size: 10px; color: #6b6b7b; margin-top: 2px; }
+
+    /* Bottom nav */
+    .bottom-nav {
+      display: flex;
+      background: rgba(15,10,26,0.95);
+      border-top: 1px solid rgba(0,212,165,0.15);
+      padding: 10px 0 12px;
+      backdrop-filter: blur(20px);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #5a5a6a;
+    }
+    .nav-item.active { color: #00D4A5; }
+    .nav-item .icon { font-size: 18px; position: relative; }
+    .badge {
+      position: absolute;
+      top: -6px; right: -10px;
+      background: #00D4A5;
+      color: #0a0612;
+      font-size: 9px;
+      font-weight: 800;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glow-orb {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(107,33,168,0.12) 0%, transparent 70%);
+      top: 10%; right: 5%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="traffic">
+          <span class="r"></span><span class="y"></span><span class="g"></span>
+        </div>
+        <div class="url-bar">
+          <span class="lock">🔒</span>
+          <span>localhost:5173</span>
+        </div>
+      </div>
+
+      <div class="app">
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <div class="logo-row">
+              <div class="logo"><span class="nexus">Nexus</span><span class="chat">Chat</span></div>
+              <div class="status-dot"></div>
+            </div>
+            <div class="search-box">
+              <span>🔍</span>
+              <input type="text" value="Buscar personas por intereses…" readonly />
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab">Chats</div>
+            <div class="tab active">Descubrir</div>
+            <div class="tab">Contactos</div>
+            <div class="tab">Perfil</div>
+          </div>
+
+          <div class="discover-content">
+            <div class="chips-row">
+              <span class="chip active">🌍 Todos los países</span>
+              <span class="chip">₿ Crypto & Web3</span>
+              <span class="chip">✈️ Viajes</span>
+              <span class="chip">🍸 Lugares para salir</span>
+              <span class="chip">💼 Negocios</span>
+              <span class="chip">🎨 Arte</span>
+              <span class="chip">🏋️ Fitness</span>
+              <span class="chip">🗣️ Idiomas</span>
+            </div>
+
+            <div class="world-search">
+              <p>Busco gente en Japón que le guste Bitcoin y viajar</p>
+              <button class="world-search-btn">🔎 Buscar en el mundo</button>
+            </div>
+
+            <div class="people-list">
+              <div class="person-card">
+                <div class="person-header">
+                  <div class="avatar-wrap">
+                    <div class="avatar">👩</div>
+                    <span class="online"></span>
+                  </div>
+                  <div class="person-info">
+                    <h3>Sofía García 🇦🇷</h3>
+                    <div class="loc">Buenos Aires · En línea</div>
+                  </div>
+                </div>
+                <div class="tags">
+                  <span class="tag">Crypto</span>
+                  <span class="tag">Barcelona</span>
+                  <span class="tag">NFTs</span>
+                </div>
+                <div class="rating-row">
+                  <span class="stars">★★★★★</span>
+                  <span class="rating-num">4.9</span>
+                  <span class="reviews">(128 reseñas)</span>
+                  <span class="verified">Verificado</span>
+                </div>
+                <div class="card-actions">
+                  <button class="btn-primary">Agregar a Nexus</button>
+                  <button class="btn-secondary">Chat ahora</button>
+                </div>
+                <div class="connected">Conectados hace 2h en Tokyo</div>
+              </div>
+
+              <div class="person-card">
+                <div class="person-header">
+                  <div class="avatar-wrap">
+                    <div class="avatar">👩‍💼</div>
+                    <span class="online"></span>
+                  </div>
+                  <div class="person-info">
+                    <h3>Yuki Tanaka 🇯🇵</h3>
+                    <div class="loc">Tokio · En línea</div>
+                  </div>
+                </div>
+                <div class="tags">
+                  <span class="tag">Bitcoin</span>
+                  <span class="tag">K-pop</span>
+                  <span class="tag">Viajes</span>
+                </div>
+                <div class="rating-row">
+                  <span class="stars">★★★★★</span>
+                  <span class="rating-num">4.8</span>
+                  <span class="reviews">(94 reseñas)</span>
+                  <span class="verified">Verificado</span>
+                </div>
+                <div class="card-actions">
+                  <button class="btn-primary">Agregar a Nexus</button>
+                  <button class="btn-secondary">Chat ahora</button>
+                </div>
+                <div class="connected">Conectados hace 1h en Tokio</div>
+              </div>
+
+              <div class="person-card" style="opacity: 0.85;">
+                <div class="person-header">
+                  <div class="avatar-wrap">
+                    <div class="avatar">👩‍💻</div>
+                  </div>
+                  <div class="person-info">
+                    <h3>Priya Sharma 🇮🇳</h3>
+                    <div class="loc">Mumbai · hace 30min</div>
+                  </div>
+                </div>
+                <div class="tags">
+                  <span class="tag">Web3</span>
+                  <span class="tag">Surf</span>
+                  <span class="tag">Yoga</span>
+                </div>
+                <div class="rating-row">
+                  <span class="stars">★★★★☆</span>
+                  <span class="rating-num">4.7</span>
+                  <span class="reviews">(67 reseñas)</span>
+                  <span class="verified">Verificado</span>
+                </div>
+                <div class="card-actions">
+                  <button class="btn-primary">Agregar a Nexus</button>
+                  <button class="btn-secondary">Chat ahora</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="main">
+          <div class="glow-orb"></div>
+          <div class="globe-container">
+            <div class="globe-ring"></div>
+            <div class="globe">
+              <div class="globe-grid"></div>
+              <div class="globe-dots">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-text">
+            <h1>Conecta con personas reales de <em>TODO el planeta</em> según tus intereses reales.</h1>
+            <p class="steps"><span>Explora</span> • <span>Filtra</span> • <span>Califica</span> • <span>Construye confianza</span> antes de agregar.</p>
+          </div>
+
+          <div class="carousel">
+            <div class="carousel-label">Gente recomendada para ti hoy en Buenos Aires & Barcelona</div>
+            <div class="carousel-cards">
+              <div class="mini-card">
+                <div class="av">👩</div>
+                <div class="nm">Sofía 🇦🇷</div>
+                <div class="ct">Crypto · Viajes</div>
+              </div>
+              <div class="mini-card">
+                <div class="av">👨</div>
+                <div class="nm">Diego 🇦🇷</div>
+                <div class="ct">Arte · Tango</div>
+              </div>
+              <div class="mini-card">
+                <div class="av">👩‍🎨</div>
+                <div class="nm">Isabella 🇪🇸</div>
+                <div class="ct">Barcelona · Arte</div>
+              </div>
+              <div class="mini-card">
+                <div class="av">🧔</div>
+                <div class="nm">Lucas 🇩🇪</div>
+                <div class="ct">Gastronomía</div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <nav class="bottom-nav">
+        <div class="nav-item">
+          <span class="icon">💬<span class="badge">3</span></span>
+          Chats
+        </div>
+        <div class="nav-item active">
+          <span class="icon">🌍</span>
+          Descubrir
+        </div>
+        <div class="nav-item">
+          <span class="icon">👥</span>
+          Contactos
+        </div>
+        <div class="nav-item">
+          <span class="icon">⭐</span>
+          Mi Ranking
+        </div>
+        <div class="nav-item">
+          <span class="icon">👤</span>
+          Perfil
+        </div>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>
